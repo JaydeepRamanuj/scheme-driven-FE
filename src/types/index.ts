@@ -28,9 +28,12 @@ export interface FieldDef {
 export interface StructureDef {
   title: string;
   description: string;
+  /** Default visible columns (subset of allAvailableColumns) */
   table: {
     columns: ColumnDef[];
   };
+  /** Full pool of all possible columns, including hidden ones */
+  allAvailableColumns: ColumnDef[];
   form: {
     fields: FieldDef[];
   };

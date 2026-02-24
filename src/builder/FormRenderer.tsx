@@ -19,7 +19,6 @@ export default function FormRenderer({
   const [formData, setFormData] = useState<Partial<DataRecord>>(initialData);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  // No useEffect needed here.
   // FormModal passes a `key` prop that changes on open/mode
   // switch, so this component remounts with fresh state each time.
 

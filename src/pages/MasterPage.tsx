@@ -4,6 +4,7 @@ import { getStructure, getData } from "../api/mockApi";
 import type { StructureDef, DataRecord } from "../types";
 import TableRenderer from "../builder/TableRenderer";
 import FormModal from "../components/FormModal";
+import { useSchema } from "../context/SchemaContext";
 
 type ModalMode = "create" | "edit" | null;
 
@@ -11,6 +12,7 @@ let nextId = 100; // simple id generator for new records
 
 export default function MasterPage() {
   const { entity } = useParams<{ entity: string }>();
+  const { columnOverrides, hasOverride } = useSchema();
 
   const [structure, setStructure] = useState<StructureDef | null>(null);
   const [data, setData] = useState<DataRecord[]>([]);
@@ -93,6 +95,12 @@ export default function MasterPage() {
 
   const canCreate = structure.actions.includes("create");
 
+  // Use schema context override if set, else fall back to structure default
+  const activeColumns =
+    entity && hasOverride(entity)
+      ? (columnOverrides[entity] ?? structure.table.columns)
+      : structure.table.columns;
+
   return (
     <div className="p-8 space-y-6">
       {/* Page Header */}
@@ -167,7 +175,7 @@ export default function MasterPage() {
 
       {/* Table */}
       <TableRenderer
-        columns={structure.table.columns}
+        columns={activeColumns}
         data={data}
         actions={structure.actions}
         onEdit={(row) => {

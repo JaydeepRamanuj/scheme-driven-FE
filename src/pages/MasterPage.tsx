@@ -101,6 +101,14 @@ export default function MasterPage() {
       ? (columnOverrides[entity] ?? structure.table.columns)
       : structure.table.columns;
 
+  // Form fields scoped to whichever columns are currently active.
+  // In production the server returns exactly the fields it expects on write;
+  // here we mirror that by filtering to match the visible projection.
+  const activeColumnKeys = new Set(activeColumns.map((c) => c.key));
+  const activeFields = structure.form.fields.filter((f) =>
+    activeColumnKeys.has(f.key),
+  );
+
   return (
     <div className="p-8 space-y-6">
       {/* Page Header */}
@@ -153,7 +161,7 @@ export default function MasterPage() {
         <div className="flex items-center gap-2">
           <span className="text-xs text-slate-500">Columns</span>
           <span className="text-sm font-bold text-white">
-            {structure.table.columns.length}
+            {activeColumns.length}
           </span>
         </div>
         <div className="w-px h-4 bg-white/10" />
@@ -173,6 +181,35 @@ export default function MasterPage() {
         </div>
       </div>
 
+      {/* ── Schema-update callout (visible when override is active) ────────── */}
+      {entity && hasOverride(entity) && (
+        <div className="flex items-start gap-3 px-4 py-3 rounded-xl border border-violet-500/25 bg-violet-500/8">
+          {/* Pulse dot — simulates a live signal */}
+          <span className="mt-0.5 shrink-0 relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-60" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-violet-500" />
+          </span>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-semibold text-violet-300 leading-snug">
+              Schema updated — table re-rendered from new schema definition
+            </p>
+            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              In production,{" "}
+              <code className="text-violet-300 bg-violet-500/15 px-1 rounded font-mono">
+                GET /api/meta/structure/{entity}
+              </code>{" "}
+              would return this updated{" "}
+              <code className="text-violet-300 bg-violet-500/15 px-1 rounded font-mono">
+                StructureDef
+              </code>
+              . The table below is rendered <em>purely</em> from that schema —
+              not from hardcoded columns. The underlying data rows are
+              unchanged; only the schema projection changed.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Table */}
       <TableRenderer
         columns={activeColumns}
@@ -185,14 +222,135 @@ export default function MasterPage() {
         onDelete={handleDelete}
       />
 
-      {/* Schema inspector pill (dev-facing) */}
-      <details className="mt-2">
-        <summary className="text-xs text-slate-600 cursor-pointer hover:text-slate-400 transition-colors select-none">
-          🧬 View Page Schema (Structure API response)
+      {/* ── Schema Inspector ─────────────────────────────────────────────── */}
+      <details className="group" open>
+        <summary className="flex items-center gap-2 cursor-pointer select-none list-none">
+          <div className="flex items-center gap-2 flex-1">
+            <svg
+              className="w-3.5 h-3.5 text-slate-600 group-open:text-violet-400 transition-colors"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+              />
+            </svg>
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-600 group-open:text-slate-400 transition-colors">
+              Active Schema
+            </span>
+            {entity && hasOverride(entity) ? (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-violet-500/15 text-violet-400 border border-violet-500/25">
+                Custom
+              </span>
+            ) : (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/5 text-slate-500 border border-white/10">
+                Default
+              </span>
+            )}
+          </div>
+          <svg
+            className="w-3.5 h-3.5 text-slate-600 transition-transform group-open:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
         </summary>
-        <pre className="mt-2 p-4 rounded-xl bg-black/40 border border-white/5 text-xs text-slate-400 overflow-x-auto">
-          {JSON.stringify(structure, null, 2)}
-        </pre>
+
+        <div className="mt-3 rounded-xl border border-white/5 overflow-hidden">
+          {/* Column rows */}
+          <div className="divide-y divide-white/5">
+            {activeColumns.map((col, i) => {
+              const typeColor = {
+                text: "bg-sky-500/15 text-sky-400 border-sky-500/20",
+                number: "bg-amber-500/15 text-amber-400 border-amber-500/20",
+                boolean:
+                  "bg-emerald-500/15 text-emerald-400 border-emerald-500/20",
+                date: "bg-violet-500/15 text-violet-400 border-violet-500/20",
+              }[col.type];
+              return (
+                <div
+                  key={col.key}
+                  className="flex items-center gap-4 px-4 py-2.5 bg-white/1.5 hover:bg-white/3 transition-colors"
+                >
+                  <span className="text-slate-600 text-xs w-5 text-right shrink-0 font-mono">
+                    {i + 1}
+                  </span>
+                  {/* label */}
+                  <span className="flex-1 text-sm text-slate-200 font-medium">
+                    {col.label}
+                  </span>
+                  {/* key */}
+                  <code className="text-xs text-slate-500 font-mono bg-white/5 px-1.5 py-0.5 rounded">
+                    {col.key}
+                  </code>
+                  {/* type badge */}
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border shrink-0 ${typeColor}`}
+                  >
+                    {col.type}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Collapsible JSON — active columns */}
+          <details className="border-t border-white/5">
+            <summary className="px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-slate-600 cursor-pointer hover:text-slate-400 transition-colors select-none list-none flex items-center gap-1.5">
+              <svg
+                className="w-3 h-3"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 10h16M4 14h8"
+                />
+              </svg>
+              Active Columns JSON
+            </summary>
+            <pre className="px-4 py-3 text-[11px] leading-relaxed text-slate-400 font-mono overflow-x-auto bg-black/30">
+              {JSON.stringify(activeColumns, null, 2)}
+            </pre>
+          </details>
+
+          {/* Collapsible JSON — full structure */}
+          <details className="border-t border-white/5">
+            <summary className="px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-slate-600 cursor-pointer hover:text-slate-400 transition-colors select-none list-none flex items-center gap-1.5">
+              <svg
+                className="w-3 h-3"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 10h16M4 14h8"
+                />
+              </svg>
+              Full Structure (API Response)
+            </summary>
+            <pre className="px-4 py-3 text-[11px] leading-relaxed text-slate-400 font-mono overflow-x-auto bg-black/30">
+              {JSON.stringify(structure, null, 2)}
+            </pre>
+          </details>
+        </div>
       </details>
 
       {/* Create / Edit Modal */}
@@ -201,7 +359,7 @@ export default function MasterPage() {
         isOpen={modalMode !== null}
         isEdit={modalMode === "edit"}
         title={structure.title}
-        fields={structure.form.fields}
+        fields={activeFields}
         initialData={editingRow}
         onSubmit={modalMode === "edit" ? handleEdit : handleCreate}
         onClose={() => {

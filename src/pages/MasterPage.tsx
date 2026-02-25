@@ -5,6 +5,7 @@ import type { StructureDef, DataRecord } from "../types";
 import TableRenderer from "../builder/TableRenderer";
 import FormModal from "../components/FormModal";
 import { useSchema } from "../context/SchemaContext";
+import ApiToast, { type ApiToastState } from "../components/ApiToast";
 
 type ModalMode = "create" | "edit" | null;
 
@@ -26,6 +27,21 @@ export default function MasterPage() {
   const [deleteTarget, setDeleteTarget] = useState<number | string | null>(
     null,
   );
+  const [toast, setToast] = useState<ApiToastState | null>(null);
+
+  const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  const runToast = async (
+    toastBase: Omit<ApiToastState, "phase">,
+    commit: () => void,
+  ) => {
+    setToast({ ...toastBase, phase: "loading" });
+    await delay(3000);
+    commit();
+    setToast({ ...toastBase, phase: "success" });
+    await delay(2000);
+    setToast(null);
+  };
 
   // ── Fetch ──────────────────────────────────────────────────────────────────
   const load = useCallback(async () => {
@@ -49,17 +65,33 @@ export default function MasterPage() {
 
   // ── CRUD Handlers ──────────────────────────────────────────────────────────
   const handleCreate = (formData: Partial<DataRecord>) => {
-    const newRecord: DataRecord = { id: nextId++, ...formData } as DataRecord;
-    setData((prev) => [...prev, newRecord]);
     setModalMode(null);
+    const newRecord: DataRecord = { id: nextId++, ...formData } as DataRecord;
+    runToast(
+      {
+        method: "POST",
+        endpoint: `/api/${entity}`,
+        body: formData as Record<string, unknown>,
+      },
+      () => setData((prev) => [...prev, newRecord]),
+    );
   };
 
   const handleEdit = (formData: Partial<DataRecord>) => {
-    setData((prev) =>
-      prev.map((r) => (r.id === editingRow?.id ? { ...r, ...formData } : r)),
-    );
+    const targetId = editingRow?.id;
     setModalMode(null);
     setEditingRow(undefined);
+    runToast(
+      {
+        method: "PATCH",
+        endpoint: `/api/${entity}/${targetId}`,
+        body: formData as Record<string, unknown>,
+      },
+      () =>
+        setData((prev) =>
+          prev.map((r) => (r.id === targetId ? { ...r, ...formData } : r)),
+        ),
+    );
   };
 
   const handleDelete = (id: number | string) => {
@@ -67,8 +99,11 @@ export default function MasterPage() {
   };
 
   const confirmDelete = () => {
-    setData((prev) => prev.filter((r) => r.id !== deleteTarget));
+    const targetId = deleteTarget;
     setDeleteTarget(null);
+    runToast({ method: "DELETE", endpoint: `/api/${entity}/${targetId}` }, () =>
+      setData((prev) => prev.filter((r) => r.id !== targetId)),
+    );
   };
 
   // ── Loading State ──────────────────────────────────────────────────────────
@@ -423,6 +458,16 @@ export default function MasterPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* ── API Request Toast ──────────────────────────────────────────────── */}
+      {toast && (
+        <ApiToast
+          phase={toast.phase}
+          method={toast.method}
+          endpoint={toast.endpoint}
+          body={toast.body}
+        />
       )}
     </div>
   );

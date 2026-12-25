@@ -167,7 +167,7 @@
   background: color-mix(in oklch, var(--wash) calc(var(--spread) * 40%), transparent);
 }
 .plate-schema, .dark .plate-schema { mix-blend-mode: normal; background: color-mix(in oklch, var(--wash) calc(var(--spread) * 80%), var(--card)); }
-.dark .plate { mix-blend-mode: screen; color: color-mix(in oklab, var(--ink) calc(var(--spread) * 62%), var(--foreground)); }
+.dark .plate { mix-blend-mode: screen; color: color-mix(in oklab, var(--ink) calc(var(--spread) * 54%), var(--foreground)); }
 .plate-name { opacity: var(--spread); }
 .plate-schema { transform: translate(calc(var(--spread) * -1.5rem), calc(var(--spread) * -1.1rem)); }
 .plate-data { transform: translate(calc(var(--spread) * 1.5rem), calc(var(--spread) * 0.35rem)); }

@@ -6,6 +6,7 @@ import { Hono } from "hono"
 import { streamSSE } from "hono/streaming"
 import { z } from "zod"
 import { buttonsFor, runCommand } from "./commands/commands.ts"
+import { getLesson, listCompanies, listDecisions, listLessons, sources } from "./course/course.ts"
 import { canReadObject, metadataFor } from "./metadata/access.ts"
 import { conditionalJson } from "./platform/etag.ts"
 import { EventBus, type LiveEvent } from "./platform/events.ts"
@@ -170,6 +171,7 @@ export function createApp() {
     studio.discardDraft(c.var.session, c.req.param("object"))
     return c.body(null, 204)
   })
+  app.post("/studio/objects/:object/check", async (c) => c.json(studio.check(c.var.session, c.req.param("object"), await readBody(c.req.raw, z.unknown()))))
   app.post("/studio/objects/:object/publish", async (c) => {
     const { note, basedOn } = await readBody(c.req.raw, z.object({ note: z.string().max(200), basedOn: z.number().int() }))
     return c.json(studio.publish(c.var.session, c.req.param("object"), note, basedOn), 201)
@@ -230,6 +232,18 @@ export function createApp() {
     }
     return c.json(view)
   })
+
+  // ---- The course ----------------------------------------------------------
+
+  app.get("/course", (c) => c.json(listLessons()))
+  app.get("/course/:slug", (c) => {
+    const lesson = getLesson(c.req.param("slug"))
+    if (!lesson) throw notFound("Lesson")
+    return conditionalJson(c, lesson)
+  })
+  app.get("/decisions", (c) => c.json(listDecisions()))
+  app.get("/companies", (c) => c.json(listCompanies()))
+  app.get("/sources", (c) => c.json(sources))
 
   app.post("/lab/reset", (c) => {
     world = createWorld(events)

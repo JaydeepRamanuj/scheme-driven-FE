@@ -34,6 +34,8 @@ interface Options<T> {
   headers?: Record<string, string>
   /** Pretend to be someone else for this call only. Used by lesson demos. */
   as?: Partial<ClientSession>
+  /** Leave this call out of the Requests panel. For demos that send dozens at once. */
+  quiet?: boolean
   /** Checks the response before anything else sees it. */
   schema?: z.ZodType<T>
 }
@@ -41,7 +43,7 @@ interface Options<T> {
 // #region etag-cache
 const etagCache = new Map<string, { etag: string; body: unknown }>()
 
-export async function api<T = unknown>(path: string, { method = "GET", body, headers = {}, as, schema }: Options<T> = {}): Promise<T> {
+export async function api<T = unknown>(path: string, { method = "GET", body, headers = {}, as, quiet = false, schema }: Options<T> = {}): Promise<T> {
   const session = { ...sessionStore.get(), ...as }
   const sent: Record<string, string> = {
     "X-Tenant": session.tenant,
@@ -81,7 +83,7 @@ export async function api<T = unknown>(path: string, { method = "GET", body, hea
   }
 
   const etag = response.headers.get("ETag")
-  requestLog.set((log) =>
+  if (!quiet) requestLog.set((log) =>
     [{ id: ++requestId, method, path, status: response.status, ms: Math.round(performance.now() - started), bytes: new Blob([text]).size, sentHeaders: sent, etag, requestBody: body, responseBody: data }, ...log].slice(0, 60),
   )
 

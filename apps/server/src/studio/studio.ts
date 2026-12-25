@@ -62,6 +62,12 @@ export class Studio {
     }
   }
 
+  /** A dry run: what would publishing this do? Saves nothing. */
+  check(session: Session, object: string, input: unknown): CheckResult {
+    const { live } = this.#open(session, object)
+    return this.#check(session, live.bundle, this.#parse(object, input))
+  }
+
   /** Saving a draft always works if it parses, even when it couldn't be published yet. */
   saveDraft(session: Session, object: string, input: unknown): CheckResult {
     const { live } = this.#open(session, object)

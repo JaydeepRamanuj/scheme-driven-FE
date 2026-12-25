@@ -121,6 +121,8 @@ export function describeExpression(expression: Expression, label: (field: string
   if ("var" in expression) return label(expression.var)
   const [a = null, b = null, c = null] = expression.args
   const say = (e: Expression) => describeExpression(e, label)
+  // A sum inside a sum keeps its brackets, or "100 × (a − b)" would read as "100 × a − b".
+  const part = (e: Expression) => (e && typeof e === "object" && "op" in e && ["add", "subtract", "multiply", "divide"].includes(e.op) ? `(${say(e)})` : say(e))
   const word = WORDS[expression.op]
   if (word) return `${say(a)} ${word} ${say(b)}`
   switch (expression.op) {
@@ -131,10 +133,10 @@ export function describeExpression(expression: Expression, label: (field: string
     case "if": return `if ${say(a)} then ${say(b)}, otherwise ${say(c)}`
     case "today": return "today"
     case "daysBetween": return `days from ${say(a)} to ${say(b)}`
-    case "add": return expression.args.map(say).join(" + ")
-    case "subtract": return `${say(a)} − ${say(b)}`
-    case "multiply": return expression.args.map(say).join(" × ")
-    case "divide": return `${say(a)} ÷ ${say(b)}`
+    case "add": return expression.args.map(part).join(" + ")
+    case "subtract": return `${part(a)} − ${part(b)}`
+    case "multiply": return expression.args.map(part).join(" × ")
+    case "divide": return `${part(a)} ÷ ${part(b)}`
     case "round": return say(a)
     default: return expression.args.map(say).join(" ")
   }

@@ -116,7 +116,7 @@ function compareField(before: Field, after: Field, context: ChangeContext): Chan
 function findBrokenReferences(draft: ObjectBundle, context: ChangeContext): Change[] {
   const fields = new Map(draft.object.fields.map((field) => [field.apiName, field]))
   const blocked = (title: string, detail: string, field?: string): Change => ({ severity: "blocked", title, detail, ...(field ? { field } : {}) })
-  const missing = (names: string[]) => names.filter((name) => !fields.has(name))
+  const missing = (names: string[]) => [...new Set(names)].filter((name) => !fields.has(name))
   const changes: Change[] = []
 
   if (fields.size !== draft.object.fields.length) changes.push(blocked("Two fields share an API name", "API names identify fields, so each one must be unique."))

@@ -34,6 +34,8 @@ describe("evaluate", () => {
 
   it("reads as a sentence", () => {
     expect(describeExpression({ op: "eq", args: [{ var: "status" }, "delayed"] }, () => "Status")).toBe("Status is delayed")
+    const margin: Expression = { op: "multiply", args: [100, { op: "divide", args: [{ op: "subtract", args: [{ var: "price" }, { var: "cost" }] }, { var: "price" }] }] }
+    expect(describeExpression(margin)).toBe("100 × ((price − cost) ÷ price)")
   })
 })
 

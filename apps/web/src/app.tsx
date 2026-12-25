@@ -6,7 +6,10 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { SiteHeader } from "@/layout/site-header.tsx"
 import { ApiProblem } from "@/lib/api.ts"
 import { useLiveUpdates } from "@/lib/queries.ts"
+import { Home } from "@/pages/home.tsx"
+import { LearnIndex, LessonPage } from "@/pages/learn.tsx"
 import { ObjectListRoute, ProductShell, RecordPage, ScreenPage } from "@/pages/product.tsx"
+import { CompaniesPage, DecisionsPage } from "@/pages/reference.tsx"
 import { StudioIndex, StudioObjectPage } from "@/studio/studio-page.tsx"
 import { cn } from "@/lib/utils"
 import { XrayLens } from "@/xray/ink.tsx"
@@ -41,6 +44,11 @@ const router = createBrowserRouter([
   {
     element: <Root />,
     children: [
+      { path: "/", element: <Home /> },
+      { path: "/learn", element: <LearnIndex /> },
+      { path: "/learn/:slug", element: <LessonPage /> },
+      { path: "/companies", element: <CompaniesPage /> },
+      { path: "/decisions", element: <DecisionsPage /> },
       { path: "/studio", element: <StudioIndex /> },
       { path: "/studio/:object", element: <StudioObjectPage /> },
       {
@@ -53,6 +61,7 @@ const router = createBrowserRouter([
           { path: "o/:object/:id", element: <RecordPage /> },
         ],
       },
+      { path: "*", element: <main className="mx-auto max-w-xl px-4 py-24"><h1 className="text-3xl font-bold">There's no page here</h1><p className="mt-3 text-muted-foreground">Check the address, or pick a section from the menu above.</p></main> },
     ],
   },
 ])

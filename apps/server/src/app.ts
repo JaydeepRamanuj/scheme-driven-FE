@@ -70,6 +70,8 @@ export function createApp() {
   app.get("/app", (c) => {
     const { tenant, role } = c.var.session
     const strip = ({ id, label, description }: (typeof tenant.roles)[number]) => ({ id, label, description })
+    const menu = world.seeds.find((seed) => seed.tenant.id === tenant.id)!.menu
+    const place = (object: string) => (menu.includes(object) ? menu.indexOf(object) : menu.length)
     const shell: AppShell = {
       tenant: { id: tenant.id, name: tenant.name, industry: tenant.industry, initials: tenant.initials },
       role: strip(role),
@@ -80,6 +82,7 @@ export function createApp() {
         ...world.metadata
           .list(tenant.id)
           .filter(({ bundle }) => canReadObject(role, bundle.object.apiName))
+          .sort((a, b) => place(a.bundle.object.apiName) - place(b.bundle.object.apiName))
           .map(({ bundle: { object } }) => ({ id: object.apiName, label: object.labelPlural, icon: object.icon, target: { object: object.apiName } })),
       ],
       canCustomise: role.customise,

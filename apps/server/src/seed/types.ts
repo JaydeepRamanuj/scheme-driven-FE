@@ -28,6 +28,8 @@ export interface TenantSeed {
   bundles: z.input<typeof objectBundleSchema>[]
   records: Record<string, ({ id: string } & RawValues)[]>
   screens: ScreenDefinition[]
+  /** Menu order. Objects not listed, such as new ones, come after. */
+  menu: string[]
 }
 
 export type { ScreenButton }

@@ -33,6 +33,7 @@ const shipments: Row[] = [
 ]
 
 export const kestrel: TenantSeed = {
+  menu: ["shipment", "carrier", "depot"],
   tenant: {
     id: "kestrel", name: "Kestrel Freight", industry: "Logistics", initials: "KF", locale: "en-IE",
     roles: [
@@ -179,7 +180,7 @@ export const kestrel: TenantSeed = {
       experiment: { id: "home-lead", variants: [
         { name: "numbers-first", weight: 50 },
         { name: "work-first", weight: 50, statVariant: "strip",
-          wide: { main: ["attention", "statuses", "alert"], side: ["numbers", "shortcuts", "depots", "activity"] },
+          wide: { main: ["attention", "statuses", "alert", "activity"], side: ["numbers", "shortcuts", "depots"] },
           compact: { main: ["attention", "numbers", "shortcuts", "depots", "statuses", "alert", "activity"], side: [] } },
       ] },
     },

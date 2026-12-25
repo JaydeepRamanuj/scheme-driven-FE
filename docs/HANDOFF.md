@@ -20,4 +20,10 @@ Where the project stands and what comes next. Updated at the end of each phase.
 - ETag responses, server-sent change events, Studio API (draft, check, publish, roll back).
 - 47 tests in `packages/contract/test` and `apps/server/test`.
 
-**Next:** Phase 3, the web client.
+## Phase 3: Web client (done)
+- Metadata side: field registry, one form, table, board and detail page for every object.
+- Server-driven side: section registry per app build, action handlers, per-section validation.
+- X-ray mode, Requests panel, session bar (business, role, app build, experiment group).
+- `apps/web/test/no-domain-words.test.ts` fails if product code mentions the business.
+
+**Next:** Phase 4, Studio.

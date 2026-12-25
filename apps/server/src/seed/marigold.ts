@@ -26,6 +26,7 @@ const appointments: Row[] = [
 ]
 
 export const marigold: TenantSeed = {
+  menu: ["appointment", "patient", "practitioner"],
   tenant: {
     id: "marigold", name: "Marigold Clinics", industry: "Healthcare", initials: "MC", locale: "en-GB",
     roles: [

@@ -8,4 +8,16 @@ Where the project stands and what comes next. Updated at the end of each phase.
 - shadcn/ui installed in `apps/web` (Radix base, `nova` preset).
 - Plan and first eleven decisions written.
 
-**Next:** Phase 1, starting with the contract package.
+## Phase 1: Metadata engine (done)
+- `packages/contract`: field union, layouts, views, rule evaluator, record validation.
+- `apps/server`: flex storage, versioned metadata registry, one record service for all objects,
+  object and field permissions, history.
+- Two tenants with seed data: Kestrel Freight and Marigold Clinics.
+
+## Phase 2: Server-driven screens (done)
+- Screen definitions, section resolvers, isolated failures, experiments, commands with effects.
+- Version change modules for clients `2026-03-01`, `2026-06-01` and `2026-10-01`.
+- ETag responses, server-sent change events, Studio API (draft, check, publish, roll back).
+- 47 tests in `packages/contract/test` and `apps/server/test`.
+
+**Next:** Phase 3, the web client.

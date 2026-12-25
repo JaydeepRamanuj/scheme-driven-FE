@@ -26,7 +26,7 @@ export function CodeBlock({ block }: { block: BlockOf<"code"> }) {
   return (
     <figure className="overflow-hidden rounded-lg border bg-card">
       <figcaption className="border-b px-4 py-3 text-sm"><Inline text={block.caption} /></figcaption>
-      <div className={cn("overflow-x-auto p-4 font-mono text-[13px] leading-[1.65] [&_code]:font-mono [&_pre]:bg-transparent!", long && !open && "max-h-[36rem] overflow-y-hidden mask-b-from-80%")} tabIndex={0} role="region" aria-label={`Code from ${block.file}`}>
+      <div className={cn("overflow-x-auto p-4 font-mono text-[13px] leading-[1.65] [&_code]:font-mono [&_pre]:bg-transparent!", long && !open && "max-h-[36rem] overflow-y-hidden mask-b-from-80%")} tabIndex={0} role="region" aria-label={`Code from ${block.file}, line ${block.startLine}`}>
         {html.data ? <div dangerouslySetInnerHTML={{ __html: html.data }} /> : <pre>{block.code}</pre>}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2 text-xs text-muted-foreground">

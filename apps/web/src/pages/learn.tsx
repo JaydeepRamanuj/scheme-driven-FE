@@ -7,21 +7,8 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { CitationContext, RenderBlock } from "@/course/blocks.tsx"
 import { useLesson, useLessons } from "@/lib/queries.ts"
-import { createStore } from "@/lib/store.ts"
+import { readStore } from "@/lib/progress.ts"
 import { cn } from "@/lib/utils"
-
-const KEY = "overprint.read"
-const load = (): string[] => {
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]")
-    return Array.isArray(saved) ? saved.filter((slug) => typeof slug === "string") : []
-  } catch {
-    return []
-  }
-}
-/** Which lessons have been finished in this browser. */
-export const readStore = createStore<string[]>(load())
-readStore.subscribe(() => localStorage.setItem(KEY, JSON.stringify(readStore.get())))
 
 /** Goes to the first lesson you haven't finished. */
 export function LearnIndex() {

@@ -38,7 +38,7 @@ function DemoBlock({ block }: { block: BlockOf<"demo"> }) {
   return (
     <section aria-label={block.title} className="rounded-xl border-2 border-foreground bg-background">
       <header className="border-b-2 border-foreground px-4 py-3 sm:px-5">
-        <h3 className="text-lg font-bold">{block.title}</h3>
+        <h2 className="text-lg font-bold">{block.title}</h2>
         <p className="max-w-prose text-sm text-muted-foreground"><Inline text={block.caption} /></p>
       </header>
       <div className="p-4 sm:p-5">{Demo ? <Demo /> : <p className="text-sm text-muted-foreground">This demo needs a newer version of the page. Reload to get it.</p>}</div>
@@ -62,7 +62,7 @@ function RequestBlock({ block }: { block: BlockOf<"request"> }) {
     <section aria-label={block.title} className="rounded-lg border bg-card">
       <div className="flex flex-wrap items-center gap-3 p-4">
         <div className="min-w-0 flex-1">
-          <h3 className="font-semibold">{block.title}</h3>
+          <h2 className="font-semibold">{block.title}</h2>
           <p className="font-mono text-sm break-all text-muted-foreground">GET /api{block.path}</p>
         </div>
         <Button onClick={() => void send()}>{entry ? "Send again" : "Send request"}</Button>
@@ -81,11 +81,12 @@ function RequestBlock({ block }: { block: BlockOf<"request"> }) {
 
 export function CompanyBlock({ block, hideName = false }: { block: BlockOf<"company">; hideName?: boolean }) {
   const citations = useContext(CitationContext)
+  const Heading = hideName ? "h3" : "h2" // on the Companies page it sits below the company's name
   const numbers = block.sources.flatMap((id) => citations.find((citation) => citation.id === id) ?? [])
   return (
     <section aria-label={`${block.company}: ${block.headline}`} className="border-l-4 border-foreground pl-5">
       {!hideName && <p className="text-sm text-muted-foreground">In practice: {block.company}</p>}
-      <h3 className="text-lg font-bold">{block.headline}</h3>
+      <Heading className="text-lg font-bold">{block.headline}</Heading>
       <ul className="mt-2 list-disc space-y-1.5 pl-5">
         {block.points.map((point, i) => (
           <li key={point}><Inline text={point} />{i === block.points.length - 1 && numbers.map(({ id, number }) => <a key={id} href={`#source-${id}`} className="ml-1 rounded-sm align-super text-xs font-semibold underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50" aria-label={`Source ${number}`}>{number}</a>)}</li>
@@ -99,7 +100,7 @@ export function CompanyBlock({ block, hideName = false }: { block: BlockOf<"comp
 function CompareBlock({ block }: { block: BlockOf<"compare"> }) {
   return (
     <section aria-label={block.title}>
-      <h3 className="mb-2 font-semibold">{block.title}</h3>
+      <h2 className="mb-2 font-semibold">{block.title}</h2>
       <div className="overflow-hidden rounded-lg border bg-card">
         <Table>
           <TableHeader><TableRow className="hover:bg-transparent">{block.columns.map((column) => <TableHead key={column}>{column}</TableHead>)}</TableRow></TableHeader>
@@ -113,7 +114,7 @@ function CompareBlock({ block }: { block: BlockOf<"compare"> }) {
 function TryItBlock({ block }: { block: BlockOf<"tryIt"> }) {
   return (
     <section aria-label={block.title} className="rounded-lg bg-secondary p-5">
-      <h3 className="font-bold">{block.title}</h3>
+      <h2 className="font-bold">{block.title}</h2>
       <ol className="mt-2 list-decimal space-y-1.5 pl-5">{block.steps.map((step) => <li key={step}><Inline text={step} /></li>)}</ol>
       {block.link && <Button asChild className="mt-4"><Link to={block.link.to}>{block.link.label}<ArrowRight data-icon="inline-end" /></Link></Button>}
     </section>
@@ -134,7 +135,7 @@ function QuizBlock({ block }: { block: BlockOf<"quiz"> }) {
   const id = useId()
   return (
     <section aria-labelledby={id} className="rounded-lg border bg-card p-5">
-      <h3 id={id} className="text-lg font-bold"><Inline text={block.question} /></h3>
+      <h2 id={id} className="text-lg font-bold"><Inline text={block.question} /></h2>
       <ul className="mt-3 space-y-2">
         {block.options.map((option, i) => {
           const shown = chosen === i

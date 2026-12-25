@@ -7,10 +7,7 @@ import { SiteHeader } from "@/layout/site-header.tsx"
 import { ApiProblem } from "@/lib/api.ts"
 import { useLiveUpdates } from "@/lib/queries.ts"
 import { Home } from "@/pages/home.tsx"
-import { LearnIndex, LessonPage } from "@/pages/learn.tsx"
 import { ObjectListRoute, ProductShell, RecordPage, ScreenPage } from "@/pages/product.tsx"
-import { CompaniesPage, DecisionsPage } from "@/pages/reference.tsx"
-import { StudioIndex, StudioObjectPage } from "@/studio/studio-page.tsx"
 import { cn } from "@/lib/utils"
 import { XrayLens } from "@/xray/ink.tsx"
 import { RequestsPanel, requestsOpen } from "@/xray/requests-panel.tsx"
@@ -40,17 +37,23 @@ function Root() {
   )
 }
 
+// The course and Studio load when first opened, so the product stays small.
+const learn = () => import("@/pages/learn.tsx")
+const reference = () => import("@/pages/reference.tsx")
+const studio = () => import("@/studio/studio-page.tsx")
+
 const router = createBrowserRouter([
   {
     element: <Root />,
+    hydrateFallbackElement: <p className="p-6 text-sm text-muted-foreground">Loading…</p>,
     children: [
       { path: "/", element: <Home /> },
-      { path: "/learn", element: <LearnIndex /> },
-      { path: "/learn/:slug", element: <LessonPage /> },
-      { path: "/companies", element: <CompaniesPage /> },
-      { path: "/decisions", element: <DecisionsPage /> },
-      { path: "/studio", element: <StudioIndex /> },
-      { path: "/studio/:object", element: <StudioObjectPage /> },
+      { path: "/learn", lazy: async () => ({ Component: (await learn()).LearnIndex }) },
+      { path: "/learn/:slug", lazy: async () => ({ Component: (await learn()).LessonPage }) },
+      { path: "/companies", lazy: async () => ({ Component: (await reference()).CompaniesPage }) },
+      { path: "/decisions", lazy: async () => ({ Component: (await reference()).DecisionsPage }) },
+      { path: "/studio", lazy: async () => ({ Component: (await studio()).StudioIndex }) },
+      { path: "/studio/:object", lazy: async () => ({ Component: (await studio()).StudioObjectPage }) },
       {
         path: "/product",
         element: <ProductShell />,

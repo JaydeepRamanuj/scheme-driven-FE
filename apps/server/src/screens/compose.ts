@@ -25,8 +25,9 @@ interface BuildContext {
 type Built = { [T in SectionType]: { type: T; data: SectionData<T>; fallback?: SectionEnvelope } }[SectionType]
 type Resolver<K extends SectionSource["kind"]> = (source: Extract<SectionSource, { kind: K }>, context: BuildContext) => Built | null
 
+/** Only for selects that use tones at all. "Room 1" isn't good or bad, so it gets no mark. */
 const toneOf = (field: Field | undefined, value: unknown): Tone | undefined =>
-  field?.type === "select" ? field.options.find((option) => option.value === value)?.tone : undefined
+  field?.type === "select" && field.options.some((option) => option.tone !== "neutral") ? field.options.find((option) => option.value === value)?.tone : undefined
 
 const loadToneFor = (share: number): Tone => (share >= 0.9 ? "bad" : share >= 0.75 ? "warn" : "good")
 

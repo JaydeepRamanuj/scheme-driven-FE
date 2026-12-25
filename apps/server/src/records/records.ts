@@ -70,7 +70,8 @@ export class RecordService {
   #format(session: Session, field: Field, value: RawValue) {
     return formatValue(field, value, {
       locale: session.tenant.locale,
-      nameOf: (object, id) => this.nameOf(session.tenant.id, object, id),
+      // Being able to read a link doesn't mean being able to read what it points to.
+      nameOf: (object, id) => (canReadObject(session.role, object) ? this.nameOf(session.tenant.id, object, id) : "Not visible to you"),
     })
   }
 

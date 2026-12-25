@@ -30,7 +30,7 @@ export function StudioIndex() {
   const app = useApp()
   const objects = app.data?.navigation.flatMap((item) => ("object" in item.target ? [{ ...item, object: item.target.object }] : [])) ?? []
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
+    <main className="mx-auto max-w-4xl space-y-8 px-4 py-8">
       <SessionBar showVersion={false} />
       <header className="max-w-2xl space-y-2">
         <h1 className="text-3xl font-bold">Studio</h1>
@@ -51,7 +51,7 @@ export function StudioIndex() {
           <NewObjectDialog />
         </>
       )}
-    </div>
+    </main>
   )
 }
 
@@ -103,13 +103,13 @@ export function StudioObjectPage() {
   const latest = state.data?.versions[0]?.version
 
   return (
-    <div className="mx-auto max-w-[90rem] space-y-5 px-4 py-5">
+    <main className="mx-auto max-w-[90rem] space-y-5 px-4 py-5">
       <SessionBar showVersion={false} />
       {app.data && !app.data.canCustomise ? <NoAccess role={app.data.role.label} /> : state.isError ? <ProblemNote error={state.error} onRetry={() => void state.refetch()} /> : !state.data ? <LoadingLines rows={8} /> : (
         // A new version means the draft's starting point moved, so begin again from it.
         <Editor key={`${session.tenant}/${object}/${latest}`} state={state.data} object={object} />
       )}
-    </div>
+    </main>
   )
 }
 

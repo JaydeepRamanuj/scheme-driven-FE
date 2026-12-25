@@ -79,10 +79,10 @@ export function RecordBoard({ metadata, view, records, link }: ViewProps) {
         const members = records.filter((record) => record.fields[group.apiName]?.value === option.value)
         return (
           <section key={option.value} aria-label={option.label} className="w-60 shrink-0 rounded-lg bg-muted/70 p-2">
-            <h3 className="flex items-center justify-between px-1.5 py-1 text-sm font-semibold">
+            <h2 className="flex items-center justify-between px-1.5 py-1 text-sm font-semibold">
               <Ink kind="schema" from={`object.fields[${group.apiName}].options[${option.value}]`}><ToneLabel tone={option.tone}>{option.label}</ToneLabel></Ink>
               <span className="font-normal text-muted-foreground tabular-nums">{members.length}</span>
-            </h3>
+            </h2>
             <ul className="mt-1 space-y-2">
               {members.map((record) => (
                 <li key={record.id} className="rounded-md border bg-card p-2.5 text-sm">

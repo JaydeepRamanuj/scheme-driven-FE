@@ -52,14 +52,14 @@ export function DecisionsPage() {
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Decisions</h1>
       <p className="mt-4 text-lg text-muted-foreground">Every choice that shaped this project, with the options that lost. Each one is a file in <code className="font-mono text-base">docs/decisions</code>.</p>
       {decisions.isError ? <ProblemNote error={decisions.error} className="mt-8" /> : !decisions.data ? <div className="mt-8"><LoadingLines rows={8} /></div> : (
-        <Accordion type="multiple" defaultValue={["001"]} className="mt-8 border-t">
+        <><h2 className="sr-only">All decisions</h2><Accordion type="multiple" defaultValue={["001"]} className="mt-8 border-t">
           {decisions.data.map((decision) => (
             <AccordionItem key={decision.id} value={decision.id}>
               <AccordionTrigger className="py-4 text-base"><span className="flex gap-4"><span className="text-muted-foreground tabular-nums">{Number(decision.id)}</span><span className="text-lg font-semibold">{decision.title}</span></span></AccordionTrigger>
               <AccordionContent className="pb-6 sm:pl-8"><Prose className="text-base [&_h2]:mt-5 [&_h2]:text-base [&_pre]:overflow-x-auto">{decision.md}</Prose></AccordionContent>
             </AccordionItem>
           ))}
-        </Accordion>
+        </Accordion></>
       )}
     </main>
   )

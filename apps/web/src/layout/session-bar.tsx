@@ -32,7 +32,7 @@ export function SessionBar({ experiments, showVersion = true }: { experiments?: 
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+    <section aria-label="Try the product as someone else" className="flex flex-wrap items-end gap-x-4 gap-y-3">
       <Control label="Business">
         {(id) => (
           <Select value={session.tenant} onValueChange={(tenant) => { switchTenant(tenant); void navigate("/product") }}>
@@ -65,6 +65,6 @@ export function SessionBar({ experiments, showVersion = true }: { experiments?: 
         </Control>
       )}
       <Button size="sm" variant="ghost" className="ml-auto" onClick={() => void reset()}>Reset server data</Button>
-    </div>
+    </section>
   )
 }

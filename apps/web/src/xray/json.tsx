@@ -10,7 +10,7 @@ export function Json({ value, maxLines = 60, highlight = [] }: { value: unknown;
   const shown = full ? lines : lines.slice(0, maxLines)
   return (
     <div className="font-mono text-[13px] leading-relaxed">
-      <pre className="overflow-x-auto whitespace-pre">
+      <pre tabIndex={0} className="overflow-x-auto whitespace-pre">
         {shown.map((line, i) => (
           <div key={i} className={highlight.some((word) => line.includes(`"${word}"`)) ? "-mx-1 rounded-sm bg-schema-wash px-1" : undefined}>
             {colour(line)}

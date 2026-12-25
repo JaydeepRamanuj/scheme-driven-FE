@@ -1,6 +1,8 @@
 import { metadataResponseSchema, recordPageSchema, screenResponseSchema, sectionDataSchemas, type MetadataResponse, type SectionType, type StudioState } from "@overprint/contract"
 import { beforeEach, describe, expect, it } from "vitest"
 import { createApp } from "../src/app.ts"
+import { EventBus } from "../src/platform/events.ts"
+import { createWorld } from "../src/world.ts"
 
 let app: ReturnType<typeof createApp>
 beforeEach(() => {
@@ -100,6 +102,16 @@ describe("permissions", () => {
   it("stops read-only roles from writing", async () => {
     expect((await call("/objects/shipment/records/shp_2041", { method: "PATCH", body: { values: { weight: 1 } }, headers: as("finance") })).status).toBe(403)
     expect((await call("/commands/shipment.deliver", { method: "POST", body: { id: "shp_2041" }, headers: as("finance") })).status).toBe(403)
+  })
+})
+
+describe("references", () => {
+  it("doesn't name a linked record the caller may not read", () => {
+    const world = createWorld(new EventBus())
+    const { tenant } = world.seeds[0]!
+    const role = { id: "guest", label: "Guest", description: "", customise: false, objects: { "*": "none" as const, shipment: "read" as const } }
+    const { records } = world.records.query({ tenant, role, clientVersion: "2026-10-01", device: "x" }, "shipment", { limit: 1 })
+    expect(records[0]!.fields.carrier!.display).toBe("Not visible to you")
   })
 })
 

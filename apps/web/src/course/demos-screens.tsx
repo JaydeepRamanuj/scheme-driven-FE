@@ -12,7 +12,7 @@ import { registryFor } from "@/sdui/section-registry.ts"
 import { ActionProvider, useAction } from "@/sdui/use-actions.tsx"
 import { Json } from "@/xray/json.tsx"
 import { StatusCode } from "@/xray/requests-panel.tsx"
-import { Choice, KESTREL } from "./demos-metadata.tsx"
+import { Choice, KESTREL } from "./shared.tsx"
 
 function Frame({ screen, build, device, noteSkipped = false }: { screen: ScreenResponse; build: ClientVersion; device: "wide" | "phone"; noteSkipped?: boolean }) {
   return (
@@ -27,7 +27,7 @@ const statusWord = { ok: "sent", failed: "failed", hidden: "left out", replaced:
 function Trace({ screen }: { screen: ScreenResponse }) {
   return (
     <div>
-      <h4 className="mb-1.5 text-sm font-semibold">What the server says it did</h4>
+      <h3 className="mb-1.5 text-sm font-semibold">What the server says it did</h3>
       <ul className="divide-y rounded-lg border bg-card text-sm">
         {screen.meta.trace.map((entry, i) => (
           <li key={i} className="grid grid-cols-[6rem_5rem_1fr] gap-3 px-3.5 py-1.5"><code className="font-mono text-[13px]">{entry.section}</code><span className={cn(entry.status === "failed" && "font-semibold text-destructive", entry.status === "replaced" && "font-semibold")}>{statusWord[entry.status]}</span><span className="text-muted-foreground">{entry.note}</span></li>
@@ -80,8 +80,8 @@ export function OldClients() {
               ? build === CURRENT_VERSION ? "The newest build gets the newest format. Nothing is rewritten." : "The server rewrote its answer for this build. Everything it received, it can draw."
               : build === CURRENT_VERSION ? "The versions match anyway, so this makes no difference." : build === "2026-06-01" ? "The server assumed the newest build. This client has no component for the meters, so it drew the fallback that came with them." : "The server assumed the newest build. Both sections, and even the fallback, are in a format this client can't read, so it skips them. The other sections of the page still appear."}</p>
             <div className="grid gap-4 md:grid-cols-2">
-              <div><h4 className="mb-1.5 text-sm font-semibold">One number, as this client received it</h4><div className="rounded-lg border bg-card p-3"><Json value={(screen.data.sections.find((section) => section.id === "numbers")?.data as { items: unknown[] } | undefined)?.items[1]} /></div></div>
-              <div><h4 className="mb-1.5 text-sm font-semibold">The depots section</h4><div className="rounded-lg border bg-card p-3"><Json value={screen.data.sections.find((section) => section.id === "depots")} maxLines={14} highlight={["type", "fallback"]} /></div></div>
+              <div><h3 className="mb-1.5 text-sm font-semibold">One number, as this client received it</h3><div className="rounded-lg border bg-card p-3"><Json value={(screen.data.sections.find((section) => section.id === "numbers")?.data as { items: unknown[] } | undefined)?.items[1]} /></div></div>
+              <div><h3 className="mb-1.5 text-sm font-semibold">The depots section</h3><div className="rounded-lg border bg-card p-3"><Json value={screen.data.sections.find((section) => section.id === "depots")} maxLines={14} highlight={["type", "fallback"]} /></div></div>
             </div>
           </>
         )}
@@ -105,7 +105,7 @@ function ActionCards() {
     <ul className="grid gap-4 md:grid-cols-2">
       {ACTIONS.map(({ title, action }) => (
         <li key={title} className="flex flex-col gap-3 rounded-lg border bg-card p-4">
-          <div className="flex-1"><h4 className="mb-2 font-semibold">{title}</h4><Json value={action} /></div>
+          <div className="flex-1"><h3 className="mb-2 font-semibold">{title}</h3><Json value={action} /></div>
           <Button variant="outline" className="self-start" onClick={() => run(action as Action)}>Run it</Button>
         </li>
       ))}

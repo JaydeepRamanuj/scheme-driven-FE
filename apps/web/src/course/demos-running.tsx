@@ -9,7 +9,7 @@ import { useMetadata, useRecord } from "@/lib/queries.ts"
 import { cn } from "@/lib/utils"
 import { RecordDetails } from "@/metadata/record-views.tsx"
 import { removeField, updateField } from "@/studio/draft.ts"
-import { KESTREL } from "./demos-metadata.tsx"
+import { KESTREL } from "./shared.tsx"
 
 const ROLES = [{ id: "operations", label: "Operations lead" }, { id: "dispatcher", label: "Dispatcher" }, { id: "finance", label: "Finance" }]
 
@@ -23,7 +23,7 @@ function RoleCard({ id, label }: { id: string; label: string }) {
   const short = { ...metadata.data, layout: { sections: layout.sections.filter((section) => ["what", "money"].includes(section.id)) } }
   return (
     <section aria-label={label} className="rounded-lg border bg-card">
-      <header className="border-b px-4 py-3"><h4 className="font-semibold">{label}</h4><p className="text-sm text-muted-foreground">Knows {object.fields.length} fields. {permissions.delete ? "Can edit and delete" : permissions.edit ? "Can edit" : "Can only read"}.</p></header>
+      <header className="border-b px-4 py-3"><h3 className="font-semibold">{label}</h3><p className="text-sm text-muted-foreground">Knows {object.fields.length} fields. {permissions.delete ? "Can edit and delete" : permissions.edit ? "Can edit" : "Can only read"}.</p></header>
       <div className="p-4"><RecordDetails metadata={short} record={detail.data.record} /></div>
     </section>
   )

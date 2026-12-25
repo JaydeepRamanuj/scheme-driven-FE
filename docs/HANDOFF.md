@@ -32,4 +32,29 @@ Where the project stands and what comes next. Updated at the end of each phase.
 - Publish with a note, version history, roll back.
 - Draft edits are pure functions in `apps/web/src/studio/draft.ts`, with tests.
 
-**Next:** Phase 5, the course.
+## Phase 5: The course (done)
+- 13 lessons in `apps/server/src/course`, served as typed blocks and drawn by a block registry.
+- 13 live demos, code read from the real files, quizzes, 29 sources.
+- Landing page, Companies and Decisions.
+
+## Phase 6: Verification (done)
+Checked in a real browser against the production build:
+- Nine flows: conditional and dependent fields, empty form, edit conflict across tabs, publishing
+  in one tab and seeing it in another, rollback, commands, deletes, role switch, search and X-ray.
+- axe accessibility scan of 18 pages in light and dark at 1360px and in light at 375px.
+- Found and fixed on the way: a lost first click on submit when a blur error moved the button, a
+  4px overflow on phones, formula descriptions without brackets, invalid list markup.
+
+## Known limits
+- Company notes come from search summaries. The build environment couldn't open the articles.
+- The browser flows were run by hand-written scripts that aren't in the repository.
+- No typed indexes in storage, so each query reads every row of an object.
+- `breakdown` sections and boards read at most 100 records.
+- Tenant and role come from headers (decision 009).
+
+## Good next steps
+1. Add a `rating` field type and let the compiler lead the way.
+2. Add an `essential` flag to sections, as Yelp does.
+3. Keep the last good screen for offline use, as Duolingo does.
+4. Copy searchable values into a typed index, as Salesforce does.
+5. Bring the browser flows into the repository with `@playwright/test`.

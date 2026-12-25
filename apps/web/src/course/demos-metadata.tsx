@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button"
 import { Field as Row, FieldLabel } from "@/components/ui/field"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useMetadata, useRecords, useStorageView } from "@/lib/queries.ts"
 import { cn } from "@/lib/utils"
 import { FieldDisplay, rendererFor } from "@/metadata/field-registry.tsx"
@@ -15,18 +14,7 @@ import { RecordForm } from "@/metadata/record-form.tsx"
 import { RecordTable } from "@/metadata/record-views.tsx"
 import { Ink } from "@/xray/ink.tsx"
 import { Json } from "@/xray/json.tsx"
-
-/** Lessons always show the same people, whatever the reader picked in the product. */
-export const KESTREL = { tenant: "kestrel", role: "operations", clientVersion: "2026-10-01" } as const
-export const MARIGOLD = { tenant: "marigold", role: "manager", clientVersion: "2026-10-01" } as const
-
-export function Choice<T extends string>({ value, onChange, options, label }: { value: T; onChange: (value: T) => void; options: { value: T; label: string }[]; label: string }) {
-  return (
-    <ToggleGroup type="single" variant="outline" size="sm" aria-label={label} value={value} onValueChange={(next) => next && onChange(next as T)} className="flex-wrap">
-      {options.map((option) => <ToggleGroupItem key={option.value} value={option.value} className="bg-card px-3">{option.label}</ToggleGroupItem>)}
-    </ToggleGroup>
-  )
-}
+import { Choice, KESTREL, MARIGOLD } from "./shared.tsx"
 
 const BUSINESSES = {
   kestrel: { as: KESTREL, object: "shipment", view: "active" },
@@ -42,7 +30,7 @@ export function TwoBusinesses() {
   return (
     <div className="space-y-4">
       <Choice label="Business" value={business} onChange={setBusiness} options={[{ value: "kestrel", label: "Kestrel Freight" }, { value: "marigold", label: "Marigold Clinics" }]} />
-      <pre className="overflow-x-auto rounded-md bg-secondary px-3 py-2 font-mono text-[13px]">{`<RecordTable metadata={metadata} view={view} records={records} />`}</pre>
+      <pre tabIndex={0} className="overflow-x-auto rounded-md bg-secondary px-3 py-2 font-mono text-[13px]">{`<RecordTable metadata={metadata} view={view} records={records} />`}</pre>
       <div className="min-h-56 overflow-hidden rounded-lg border bg-card">
         {metadata.isError ? <ProblemNote error={metadata.error} className="m-3" /> : metadata.data && view && records.data ? <RecordTable metadata={metadata.data} view={view} records={records.data.records} link={(_record, children) => <span className="font-semibold">{children}</span>} /> : <LoadingLines rows={5} />}
       </div>
@@ -117,8 +105,8 @@ export function StorageDemo() {
         </table>
       </div>
       <p aria-live="polite" className="text-sm">Slot {slot} is <b className="text-schema">{mapped?.label}</b>, a <b>{mapped?.type}</b>{mapped?.retired && ", no longer in use"}. In another object, slot {slot} means something else.</p>
-      {record && <div className="grid gap-4 md:grid-cols-2"><div><h4 className="mb-1.5 text-sm font-semibold">{record.name}, after metadata is applied</h4><div className="rounded-lg border bg-card p-3"><Json value={Object.fromEntries(Object.entries(record.fields).map(([name, field]) => [name, field.value]))} highlight={mapped ? [mapped.field] : []} /></div></div>
-        <div><h4 className="mb-1.5 text-sm font-semibold">The mapping</h4><div className="rounded-lg border bg-card p-3"><Json value={Object.fromEntries(mapping.map((entry) => [entry.field, { slot: entry.slot, type: entry.type }]))} maxLines={12} /></div></div></div>}
+      {record && <div className="grid gap-4 md:grid-cols-2"><div><h3 className="mb-1.5 text-sm font-semibold">{record.name}, after metadata is applied</h3><div className="rounded-lg border bg-card p-3"><Json value={Object.fromEntries(Object.entries(record.fields).map(([name, field]) => [name, field.value]))} highlight={mapped ? [mapped.field] : []} /></div></div>
+        <div><h3 className="mb-1.5 text-sm font-semibold">The mapping</h3><div className="rounded-lg border bg-card p-3"><Json value={Object.fromEntries(mapping.map((entry) => [entry.field, { slot: entry.slot, type: entry.type }]))} maxLines={12} /></div></div></div>}
     </div>
   )
 }

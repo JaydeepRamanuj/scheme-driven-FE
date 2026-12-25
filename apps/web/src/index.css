@@ -161,13 +161,13 @@
 .plate {
   position: relative;
   mix-blend-mode: multiply;
-  color: color-mix(in oklch, var(--ink) calc(var(--spread) * 100%), var(--foreground));
+  color: color-mix(in oklab, var(--ink) calc(var(--spread) * 72%), var(--foreground));
   /* Sheets have no outline while apart: a line would strike through the words below it. */
   border-color: color-mix(in oklch, transparent calc(var(--spread) * 100%), var(--border));
-  background: color-mix(in oklch, var(--wash) calc(var(--spread) * 80%), transparent);
+  background: color-mix(in oklch, var(--wash) calc(var(--spread) * 40%), transparent);
 }
-.plate-schema, .dark .plate-schema { mix-blend-mode: normal; background: color-mix(in oklch, var(--wash) calc(var(--spread) * 100%), var(--card)); }
-.dark .plate { mix-blend-mode: screen; }
+.plate-schema, .dark .plate-schema { mix-blend-mode: normal; background: color-mix(in oklch, var(--wash) calc(var(--spread) * 80%), var(--card)); }
+.dark .plate { mix-blend-mode: screen; color: color-mix(in oklab, var(--ink) calc(var(--spread) * 62%), var(--foreground)); }
 .plate-name { opacity: var(--spread); }
 .plate-schema { transform: translate(calc(var(--spread) * -1.5rem), calc(var(--spread) * -1.1rem)); }
 .plate-data { transform: translate(calc(var(--spread) * 1.5rem), calc(var(--spread) * 0.35rem)); }

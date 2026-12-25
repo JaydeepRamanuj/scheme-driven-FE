@@ -20,7 +20,7 @@ export function ProblemNote({ error, onRetry, className }: { error: unknown; onR
 }
 
 export const LoadingLines = ({ rows = 5 }: { rows?: number }) => (
-  <div className="space-y-3 p-1" aria-busy aria-label="Loading">
+  <div role="status" aria-busy aria-label="Loading" className="space-y-3 p-1">
     {Array.from({ length: rows }, (_, i) => <Skeleton key={i} className="h-8 w-full" />)}
   </div>
 )

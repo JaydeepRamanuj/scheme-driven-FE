@@ -9,7 +9,7 @@ import { LoadingLines, ProblemNote } from "@/components/problem.tsx"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { api, problemOf } from "@/lib/api.ts"
 import { useApp, useMetadata, useRecord, useRecords, useScreen } from "@/lib/queries.ts"
 import { useSession } from "@/lib/session.ts"
@@ -115,18 +115,19 @@ function ObjectListPage({ object }: { object: string }) {
         {permissions.customise && <Button variant="outline" asChild><Link to={`/studio/${object}`}>Customise</Link></Button>}
         {permissions.create && <Button onClick={() => run({ type: "openForm", object })}><Plus data-icon="inline-start" /> New {definition.label.toLowerCase()}</Button>}
       </PageHeading>
+      <Tabs value={view.id} onValueChange={chooseView} className="gap-0">
       <div className="mb-3 flex flex-wrap items-center gap-3">
         {views.length > 1 && (
-          <Tabs value={view.id} onValueChange={chooseView} className="max-w-full overflow-x-auto">
+          <div className="max-w-full overflow-x-auto">
             <TabsList>{views.map((candidate) => <TabsTrigger key={candidate.id} value={candidate.id}><Ink kind="schema" from={`views[${candidate.id}].label`}>{candidate.label}</Ink></TabsTrigger>)}</TabsList>
-          </Tabs>
+          </div>
         )}
         <InputGroup className="w-full bg-card sm:ml-auto sm:w-56">
           <InputGroupAddon><Search /></InputGroupAddon>
           <InputGroupInput aria-label={`Search ${definition.labelPlural.toLowerCase()}`} placeholder="Search" value={search} onChange={(event) => setSearch(event.target.value)} />
         </InputGroup>
       </div>
-      <div className="overflow-hidden rounded-lg border bg-card">
+      <TabsContent value={view.id} className="overflow-hidden rounded-lg border bg-card">
         {records.isError ? <ProblemNote error={records.error} onRetry={() => void records.refetch()} className="m-3" /> : !records.data ? <div className="p-3"><LoadingLines /></div> : records.data.records.length === 0 ? (
           <div className="px-6 py-14 text-center text-sm">
             <p className="font-semibold">{q ? `Nothing matches "${q}"` : `No ${definition.labelPlural.toLowerCase()} here`}</p>
@@ -135,7 +136,8 @@ function ObjectListPage({ object }: { object: string }) {
         ) : (
           <RecordCollection metadata={metadata.data} view={view} records={records.data.records} sort={sort ?? view.sort} onSort={setSort} link={(record, children) => <Link to={urlFor({ object, recordId: record.id })} className={cn(textLink, "font-semibold")}>{children}</Link>} />
         )}
-      </div>
+      </TabsContent>
+      </Tabs>
       {records.data && records.data.records.length > 0 && (
         <p className="mt-3 flex items-center gap-3 text-sm text-muted-foreground">
           {records.data.records.length} of {records.data.total}

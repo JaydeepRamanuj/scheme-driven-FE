@@ -6,10 +6,10 @@ import { ProblemNote } from "@/components/problem.tsx"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Choice, KESTREL, MARIGOLD } from "@/course/demos-metadata.tsx"
+import { Choice, KESTREL, MARIGOLD } from "@/course/shared.tsx"
 import { useLessons, useMetadata, useRecord } from "@/lib/queries.ts"
 import { cn } from "@/lib/utils"
-import { readStore } from "@/pages/learn.tsx"
+import { readStore } from "@/lib/progress.ts"
 
 const SUBJECTS = {
   shipment: { as: KESTREL, id: "shp_2041", fields: ["origin", "destination", "carrier", "dueOn", "price", "margin"], lead: "status" },

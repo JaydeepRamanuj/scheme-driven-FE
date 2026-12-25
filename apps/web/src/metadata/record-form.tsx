@@ -1,5 +1,5 @@
 import { defaultsFor, isRequired, isVisible, validateRecord, withFormulas, optionsFor, type MetadataResponse, type RawValue, type RawValues, type RecordData } from "@overprint/contract"
-import { useId, useMemo, useState, type FormEvent } from "react"
+import { useId, useMemo, useState, type FocusEvent, type FormEvent } from "react"
 import { ProblemNote } from "@/components/problem.tsx"
 import { Button } from "@/components/ui/button"
 import { Field as FieldRow, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
@@ -61,6 +61,16 @@ export function RecordForm({ metadata, record: latest, onSaved, onCancel, as, sk
     setServerErrors(({ [name]: _cleared, ...rest }) => rest)
   }
 
+  /**
+   * Show a field's error once someone has edited it and moved on. Not when they
+   * are on their way to the submit button: the message would push the button
+   * down between press and release, and the click would miss.
+   */
+  const leave = (name: string, event: FocusEvent) => {
+    const toSubmit = event.relatedTarget instanceof HTMLButtonElement && event.relatedTarget.type === "submit"
+    if (name in edited && !toSubmit) setTouched((current) => new Set(current).add(name))
+  }
+
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     setSubmitted(true)
@@ -113,7 +123,7 @@ export function RecordForm({ metadata, record: latest, onSaved, onCancel, as, sk
                   return (
                     <FieldRow key={field.apiName} data-invalid={Boolean(error)} orientation={field.type === "boolean" ? "horizontal" : "vertical"}
                       className={cn("content-start gap-1.5", item.span === 2 && "@md:col-span-2", item.visibleWhen !== undefined && "animate-in duration-200 fade-in slide-in-from-top-1")}
-                      onBlur={() => setTouched((current) => (current.has(field.apiName) ? current : new Set(current).add(field.apiName)))}>
+                      onBlur={(event) => leave(field.apiName, event)}>
                       <FieldLabel htmlFor={id}>
                         <Ink kind="schema" from={`object.fields[${field.apiName}].label`}>{field.label}</Ink>
                         {required && field.type !== "boolean" && <Ink kind={conditional ? "rule" : "schema"} from={conditional ? `layout › ${field.apiName}.requiredWhen` : `object.fields[${field.apiName}].required`} className="font-normal text-muted-foreground">required</Ink>}

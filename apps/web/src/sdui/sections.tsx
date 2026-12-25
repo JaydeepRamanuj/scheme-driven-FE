@@ -51,16 +51,16 @@ export const Banner: Section<"banner"> = ({ id, data }) => {
 
 export const StatRow: Section<"statRow"> = ({ id, data }) => (
   <Panel id={id} title={data.title}>
-    <dl className={cn("grid", data.variant === "tiles" ? "grid-cols-2 @2xl:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]" : "divide-y")}>
+    <ul className={cn("grid", data.variant === "tiles" ? "grid-cols-2 @2xl:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]" : "divide-y")}>
       {data.items.map((item) => (
-        <Act key={item.id} action={item.action} className={cn("rounded-md hover:bg-muted/60", data.variant === "tiles" ? "p-4" : "flex items-baseline justify-between gap-4 rounded-none px-4 py-2.5")}>
-          <dt className="text-sm text-muted-foreground"><Ink kind="schema" from={`sections[${id}].data.items[${item.id}].label`}>{item.label}</Ink></dt>
-          <dd className={cn("flex items-center gap-2 font-heading font-semibold tabular-nums", data.variant === "tiles" ? "mt-0.5 text-3xl" : "text-xl", item.tone !== "neutral" && toneText[item.tone])}>
+        <li key={item.id}><Act action={item.action} className={cn("rounded-md hover:bg-muted/60", data.variant === "tiles" ? "p-4" : "flex items-baseline justify-between gap-4 rounded-none px-4 py-2.5")}>
+          <span className="block text-sm text-muted-foreground"><Ink kind="schema" from={`sections[${id}].data.items[${item.id}].label`}>{item.label}</Ink></span>
+          <span className={cn("flex items-center gap-2 font-heading font-semibold tabular-nums", data.variant === "tiles" ? "mt-0.5 text-3xl" : "text-xl", item.tone !== "neutral" && toneText[item.tone])}>
             <Ink kind="data" from={`sections[${id}].data.items[${item.id}].display`}>{item.display}</Ink>
-          </dd>
-        </Act>
+          </span>
+        </Act></li>
       ))}
-    </dl>
+    </ul>
   </Panel>
 )
 

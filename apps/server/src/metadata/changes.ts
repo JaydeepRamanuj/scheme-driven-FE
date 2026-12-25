@@ -149,7 +149,7 @@ function findBrokenReferences(draft: ObjectBundle, context: ChangeContext): Chan
 
   for (const item of draft.layout.sections.flatMap((section) => section.items)) {
     const gone = missing([item.field, ...variablesIn(item.visibleWhen), ...variablesIn(item.requiredWhen)])
-    if (gone.length > 0) changes.push(blocked("The form mentions a missing field", `"${gone.join(", ")}" is used in the layout but isn't defined.`))
+    if (gone.length > 0) changes.push(blocked(`${fields.get(item.field)?.label ?? "The form"} relies on a missing field`, `Its place on the form or its rule uses "${gone.join(", ")}", which isn't defined.`, fields.has(item.field) ? item.field : undefined))
   }
   for (const view of draft.views) {
     const gone = missing([...view.columns, ...variablesIn(view.filter), ...(view.sort ? [view.sort.field] : []), ...(view.groupBy ? [view.groupBy] : [])])

@@ -7,6 +7,7 @@ import { SiteHeader } from "@/layout/site-header.tsx"
 import { ApiProblem } from "@/lib/api.ts"
 import { useLiveUpdates } from "@/lib/queries.ts"
 import { ObjectListRoute, ProductShell, RecordPage, ScreenPage } from "@/pages/product.tsx"
+import { StudioIndex, StudioObjectPage } from "@/studio/studio-page.tsx"
 import { cn } from "@/lib/utils"
 import { XrayLens } from "@/xray/ink.tsx"
 import { RequestsPanel, requestsOpen } from "@/xray/requests-panel.tsx"
@@ -40,6 +41,8 @@ const router = createBrowserRouter([
   {
     element: <Root />,
     children: [
+      { path: "/studio", element: <StudioIndex /> },
+      { path: "/studio/:object", element: <StudioObjectPage /> },
       {
         path: "/product",
         element: <ProductShell />,

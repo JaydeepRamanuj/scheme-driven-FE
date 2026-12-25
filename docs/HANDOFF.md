@@ -26,4 +26,10 @@ Where the project stands and what comes next. Updated at the end of each phase.
 - X-ray mode, Requests panel, session bar (business, role, app build, experiment group).
 - `apps/web/test/no-domain-words.test.ts` fails if product code mentions the business.
 
-**Next:** Phase 4, Studio.
+## Phase 4: Studio (done)
+- Edit fields, options, conditions, visibility per role, list columns. Create whole objects.
+- Drafts save themselves and come back with a list of safe, warning and blocked changes.
+- Publish with a note, version history, roll back.
+- Draft edits are pure functions in `apps/web/src/studio/draft.ts`, with tests.
+
+**Next:** Phase 5, the course.

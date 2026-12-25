@@ -132,7 +132,7 @@ export function RecordForm({ metadata, record: latest, onSaved, onCancel, as, sk
         {serverErrors._record && <FieldError>{serverErrors._record}</FieldError>}
         {failure !== null && <ProblemNote error={failure} />}
         <div className="flex gap-2">
-          <Button type="submit" disabled={saving || (Boolean(record) && Object.keys(edited).length === 0)}>{saving ? "Saving…" : record ? "Save changes" : `Create ${object.label.toLowerCase()}`}</Button>
+          <Button type="submit" disabled={saving || (Boolean(record) && Object.keys(edited).length === 0)}>{previewOnly ? "Try the checks" : saving ? "Saving…" : record ? "Save changes" : `Create ${object.label.toLowerCase()}`}</Button>
           {onCancel && <Button type="button" variant="ghost" onClick={onCancel}>Cancel</Button>}
         </div>
       </form>

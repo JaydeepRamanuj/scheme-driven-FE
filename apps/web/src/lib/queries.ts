@@ -39,7 +39,7 @@ export const useRecord = (object: string, id: string | undefined, as?: SessionOv
   useQuery({ ...get(useWho(as), "records", `/objects/${object}/records/${id}`, recordDetailSchema), enabled: Boolean(id) })
 
 export const useScreen = (id: string, headers?: Record<string, string>, as?: SessionOverride) => useQuery(get(useWho(as), "screen", `/screens/${id}`, screenResponseSchema, headers))
-export const useStudio = (object: string) => useQuery({ ...get(useWho(), "studio", `/studio/objects/${object}`, studioStateSchema), refetchOnWindowFocus: false })
+export const useStudio = (object: string) => useQuery({ ...get(useWho(), "studio", `/studio/objects/${object}`, studioStateSchema), refetchOnWindowFocus: false, gcTime: 0 })
 export const useStorageView = (object: string) => useQuery(get(useWho({ tenant: "kestrel", role: "operations" }), "storage", `/xray/storage/${object}`, storageViewSchema))
 
 export const useLessons = () => useQuery({ queryKey: ["course"], queryFn: () => api("/course", { schema: z.array(lessonSummarySchema) }), staleTime: Infinity })

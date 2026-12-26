@@ -59,6 +59,12 @@ curl -s localhost:8787/api/objects/patient/records -H 'X-Tenant: marigold'
 | `npm run check` | Types, tests and production build |
 | `npm run build && npm start` | One process serving both on :8787 |
 
+## Deploying
+
+Vercel builds this repository as it is (`vercel.json`). The client is served as static files and the API
+runs as one function. Data resets whenever Vercel starts a new instance: see
+[decision 012](docs/decisions/012-vercel.md).
+
 ## Not for production
 
 Tenant and role come from request headers that anyone can type. See

@@ -52,6 +52,7 @@ Checked in a real browser against the production build:
 - No typed indexes in storage, so each query reads every row of an object.
 - `breakdown` sections and boards read at most 100 records.
 - Tenant and role come from headers (decision 009).
+- On Vercel, data resets with each new function instance (decision 012).
 
 ## Good next steps
 1. Add a `rating` field type and let the compiler lead the way.

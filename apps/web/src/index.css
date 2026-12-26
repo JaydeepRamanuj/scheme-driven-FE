@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/familjen-grotesk";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/sometype-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, sans-serif;
+  --font-heading: "Familjen Grotesk Variable", ui-sans-serif, sans-serif;
+  --font-mono: "Sometype Mono Variable", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* The three inks. Never used as decoration: see docs/decisions/010. */
+  --color-schema: var(--schema);
+  --color-schema-wash: var(--schema-wash);
+  --color-data: var(--data);
+  --color-data-wash: var(--data-wash);
+  --color-rule: var(--rule);
+  --color-rule-wash: var(--rule-wash);
+
+  /* What a tone looks like. The server only ever sends the tone's name. */
+  --color-tone-good: var(--tone-good);
+  --color-tone-warn: var(--tone-warn);
+  --color-tone-bad: var(--tone-bad);
+  --color-tone-info: var(--tone-info);
+  --color-tone-neutral: var(--tone-neutral);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --background: oklch(0.967 0.005 250);
+  --foreground: oklch(0.225 0.035 275);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.225 0.035 275);
+  --primary-foreground: oklch(0.985 0.003 250);
+  --secondary: oklch(0.935 0.008 255);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.945 0.007 255);
+  --muted-foreground: oklch(0.47 0.025 270);
+  --accent: oklch(0.935 0.008 255);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.52 0.2 15);
+  --border: oklch(0.885 0.01 260);
+  --input: oklch(0.8 0.015 262);
+  --ring: oklch(0.225 0.035 275);
+
+  --schema: oklch(0.48 0.215 266);
+  --schema-wash: oklch(0.93 0.037 266);
+  --data: oklch(0.56 0.175 41);
+  --data-wash: oklch(0.94 0.045 55);
+  --rule: oklch(0.49 0.115 158);
+  --rule-wash: oklch(0.94 0.045 158);
+
+  --tone-good: oklch(0.5 0.1 165);
+  --tone-warn: oklch(0.55 0.115 75);
+  --tone-bad: oklch(0.52 0.19 18);
+  --tone-info: oklch(0.47 0.07 245);
+  --tone-neutral: oklch(0.5 0.02 270);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.185 0.018 275);
+  --foreground: oklch(0.935 0.008 255);
+  --card: oklch(0.225 0.021 275);
+  --popover: oklch(0.25 0.023 275);
+  --primary: oklch(0.935 0.008 255);
+  --primary-foreground: oklch(0.2 0.02 275);
+  --secondary: oklch(0.295 0.024 275);
+  --muted: oklch(0.27 0.022 275);
+  --muted-foreground: oklch(0.73 0.02 265);
+  --accent: oklch(0.295 0.024 275);
+  --destructive: oklch(0.71 0.165 18);
+  --border: oklch(0.325 0.024 275);
+  --input: oklch(0.42 0.028 275);
+  --ring: oklch(0.8 0.03 260);
+
+  --schema: oklch(0.74 0.135 266);
+  --schema-wash: oklch(0.32 0.085 266);
+  --data: oklch(0.77 0.14 50);
+  --data-wash: oklch(0.33 0.065 45);
+  --rule: oklch(0.77 0.125 158);
+  --rule-wash: oklch(0.32 0.055 158);
+
+  --tone-good: oklch(0.77 0.115 165);
+  --tone-warn: oklch(0.81 0.12 80);
+  --tone-bad: oklch(0.73 0.15 18);
+  --tone-info: oklch(0.77 0.07 245);
+  --tone-neutral: oklch(0.72 0.02 270);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--schema-wash);
+    color: var(--foreground);
+  }
+}
+
+/* ---- X-ray: the same markup, printed in its three inks ------------------ */
+.xray [data-ink] {
+  border-radius: 3px;
+  transition: background-color 150ms, color 150ms;
+}
+.xray [data-ink="schema"] { color: var(--schema); background: var(--schema-wash); }
+.xray [data-ink="data"] { color: var(--data); background: var(--data-wash); }
+.xray [data-ink="rule"] { color: var(--rule); background: var(--rule-wash); }
+.xray [data-ink]:hover { outline: 2px solid currentColor; outline-offset: 1px; }
+
+/* ---- The hero: one card, printed from three plates ---------------------- */
+.plates { --spread: calc(1 - var(--register)); }
+.plate {
+  position: relative;
+  mix-blend-mode: multiply;
+  color: color-mix(in oklab, var(--ink) calc(var(--spread) * 72%), var(--foreground));
+  /* Sheets have no outline while apart: a line would strike through the words below it. */
+  border-color: color-mix(in oklch, transparent calc(var(--spread) * 100%), var(--border));
+  background: color-mix(in oklch, var(--wash) calc(var(--spread) * 40%), transparent);
+}
+.plate-schema, .dark .plate-schema { mix-blend-mode: normal; background: color-mix(in oklch, var(--wash) calc(var(--spread) * 80%), var(--card)); }
+.dark .plate { mix-blend-mode: screen; color: color-mix(in oklab, var(--ink) calc(var(--spread) * 54%), var(--foreground)); }
+.plate-name { opacity: var(--spread); }
+.plate-schema { transform: translate(calc(var(--spread) * -1.5rem), calc(var(--spread) * -1.1rem)); }
+.plate-data { transform: translate(calc(var(--spread) * 1.5rem), calc(var(--spread) * 0.35rem)); }
+.plate-rule { transform: translate(calc(var(--spread) * -0.5rem), calc(var(--spread) * 1.7rem)); }
+.plates-ease .plate, .plates-ease .plate-name { transition: transform 900ms cubic-bezier(0.2, 0.9, 0.25, 1), color 900ms, background-color 900ms, border-color 900ms, opacity 900ms; }
+
+/* ---- Code. Its own colours, because the three inks already mean something -- */
+:root { --code-key: oklch(0.45 0.14 325); --code-value: oklch(0.45 0.08 225); }
+.dark { --code-key: oklch(0.8 0.1 325); --code-value: oklch(0.8 0.075 215); }
+:root {
+  --shiki-foreground: var(--foreground);
+  --shiki-background: transparent;
+  --shiki-token-constant: var(--code-value);
+  --shiki-token-string: var(--code-value);
+  --shiki-token-comment: var(--muted-foreground);
+  --shiki-token-keyword: var(--code-key);
+  --shiki-token-parameter: var(--foreground);
+  --shiki-token-function: var(--foreground);
+  --shiki-token-string-expression: var(--code-value);
+  --shiki-token-punctuation: var(--muted-foreground);
+  --shiki-token-link: var(--code-value);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

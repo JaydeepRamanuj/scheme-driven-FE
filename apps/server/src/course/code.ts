@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
+import { projectRoot } from "./root.ts"
 
-const root = path.resolve(import.meta.dirname, "../../../..")
 
 /**
  * Reads the lines between `#region name` and its `#endregion` from a real
  * source file. Only files named by a lesson are ever read, never a path from a request.
  */
 export function readRegion(file: string, region: string): { code: string; startLine: number } {
-  const lines = readFileSync(path.join(root, file), "utf8").split("\n")
+  const lines = readFileSync(path.join(projectRoot, file), "utf8").split("\n")
   const start = lines.findIndex((line) => new RegExp(`#region ${region}\\s*(\\*/)?\\s*$`).test(line))
   if (start === -1) throw new Error(`No region "${region}" in ${file}`)
 

@@ -37,7 +37,12 @@ function readFilter(raw: string | undefined) {
   }
 }
 
-export function createApp() {
+export interface AppOptions {
+  /** Close event streams after this long. Hosts with a time limit need it, and browsers reconnect by themselves. */
+  maxStreamMs?: number
+}
+
+export function createApp({ maxStreamMs = Infinity }: AppOptions = {}) {
   const events = new EventBus()
   let world = createWorld(events)
   let studio = new Studio(world, events)
@@ -196,7 +201,8 @@ export function createApp() {
       stream.onAbort(unsubscribe)
       await stream.writeSSE({ event: "ready", data: "{}" })
       let idle = 0
-      while (!stream.aborted) {
+      const started = Date.now()
+      while (!stream.aborted && Date.now() - started < maxStreamMs) {
         const event = queue.shift()
         if (event) await stream.writeSSE({ event: "change", data: JSON.stringify(event) })
         else {

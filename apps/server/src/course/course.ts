@@ -6,6 +6,7 @@ import { partOne } from "./part-1.ts"
 import { partTwo } from "./part-2.ts"
 import { partThree } from "./part-3.ts"
 import { partFour } from "./part-4.ts"
+import { projectRoot } from "./root.ts"
 import { sources } from "./sources.ts"
 
 export interface LessonDraft extends Omit<LessonSummary, "number"> {
@@ -38,7 +39,7 @@ export function getLesson(slug: string): Lesson | undefined {
 }
 
 export function listDecisions(): Decision[] {
-  const folder = path.resolve(import.meta.dirname, "../../../../docs/decisions")
+  const folder = path.join(projectRoot, "docs/decisions")
   return readdirSync(folder).filter((file) => file.endsWith(".md")).sort().map((file) => {
     const text = readFileSync(path.join(folder, file), "utf8")
     const [, number, title] = text.match(/^# (\d+)\. (.+)$/m) ?? []
@@ -56,5 +57,8 @@ export const listCompanies = () =>
   drafts.flatMap((draft, index) =>
     draft.blocks.flatMap((block) => (block.type === "company" ? [{ ...block, lesson: { slug: draft.slug, title: draft.title, number: index + 1 } }] : [])),
   )
+
+/** Source files the course reads at runtime. A deployment has to bring them along. */
+export const quotedFiles = () => [...new Set(drafts.flatMap((draft) => draft.blocks.flatMap((block) => (block.type === "code" ? [block.file] : []))))]
 
 export { sources }

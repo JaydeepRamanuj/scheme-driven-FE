@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,red \"npm run dev -w @overprint/server\" \"npm run dev -w @overprint/web\"",
     "build": "npm run build -w @overprint/web",
+    "build:vercel": "npm run build && npm run build:vercel -w @overprint/server",
     "start": "npm run start -w @overprint/server",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run",

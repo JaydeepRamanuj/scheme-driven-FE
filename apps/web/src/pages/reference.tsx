@@ -16,13 +16,14 @@ export function CompaniesPage() {
   const sources = useSources()
   const names = [...new Set(companies.data?.map((entry) => entry.company))]
   const cited = sources.data?.map((source, i) => ({ id: source.id, number: i + 1 })) ?? []
+  const full = sources.data?.filter((source) => source.basis === "primary").length ?? "…"
   const error = companies.error ?? sources.error
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">How companies do it</h1>
       <p className="mt-4 max-w-[42rem] text-lg text-muted-foreground">Everything the lessons say about real companies, in one place, with what we copied and what we left out.</p>
-      <p className="mt-4 max-w-[42rem] rounded-lg border bg-card p-4 text-sm">These notes were written from search summaries of the articles, because the build environment couldn't open the pages. The links go to the originals. Read those before you quote anything.</p>
+      <p className="mt-4 max-w-[42rem] rounded-lg border bg-card p-4 text-sm">{full} of the {sources.data?.length ?? "…"} sources below were read in full. The rest are marked "from a summary", because the site wouldn't open for us. Check those before you quote them.</p>
       {error && <ProblemNote error={error} className="mt-8" />}
       {!companies.data && !error && <div className="mt-8"><LoadingLines rows={8} /></div>}
       <CitationContext value={cited}>
@@ -39,7 +40,7 @@ export function CompaniesPage() {
       </CitationContext>
       <section className="mt-10 text-sm">
         <h2 className="text-xl font-bold">Sources</h2>
-        <ol className="mt-3 list-decimal space-y-1.5 pl-6">{sources.data?.map((source) => <li key={source.id} id={`source-${source.id}`} className="scroll-mt-24 target:bg-secondary"><a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{source.title}</a>, {source.publisher}</li>)}</ol>
+        <ol className="mt-3 list-decimal space-y-1.5 pl-6">{sources.data?.map((source) => <li key={source.id} id={`source-${source.id}`} className="scroll-mt-24 target:bg-secondary"><a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{source.title}</a>, {source.publisher}{source.basis === "summary" && <span className="text-muted-foreground"> (from a summary)</span>}</li>)}</ol>
       </section>
     </main>
   )

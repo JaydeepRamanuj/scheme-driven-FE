@@ -34,7 +34,7 @@ Where the project stands and what comes next. Updated at the end of each phase.
 
 ## Phase 5: The course (done)
 - 13 lessons in `apps/server/src/course`, served as typed blocks and drawn by a block registry.
-- 13 live demos, code read from the real files, quizzes, 29 sources.
+- 13 live demos, code read from the real files, quizzes, 30 sources.
 - Landing page, Companies and Decisions.
 
 ## Phase 6: Verification (done)
@@ -46,7 +46,8 @@ Checked in a real browser against the production build:
   4px overflow on phones, formula descriptions without brackets, invalid list markup.
 
 ## Known limits
-- Company notes come from search summaries. The build environment couldn't open the articles.
+- 15 of the 30 sources were read in full. Airbnb, DoorDash and Salesforce refuse automated readers,
+  so claims about them rest on search summaries. The Companies page marks which is which.
 - The browser flows were run by hand-written scripts that aren't in the repository.
 - No typed indexes in storage, so each query reads every row of an object.
 - `breakdown` sections and boards read at most 100 records.
@@ -55,6 +56,6 @@ Checked in a real browser against the production build:
 ## Good next steps
 1. Add a `rating` field type and let the compiler lead the way.
 2. Add an `essential` flag to sections, as Yelp does.
-3. Keep the last good screen for offline use, as Duolingo does.
+3. Split sections into layout and data, so old clients can keep their layout, as Duolingo does.
 4. Copy searchable values into a typed index, as Salesforce does.
 5. Bring the browser flows into the repository with `@playwright/test`.

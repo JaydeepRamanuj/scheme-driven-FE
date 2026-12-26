@@ -64,5 +64,5 @@ curl -s localhost:8787/api/objects/patient/records -H 'X-Tenant: marigold'
 Tenant and role come from request headers that anyone can type. See
 [decision 009](docs/decisions/009-no-real-auth.md).
 
-Notes about companies come from search summaries of the linked articles. Read the originals
-before quoting them.
+Half of the company sources were read in full. The others, including Airbnb, DoorDash and Salesforce,
+were only available as search summaries. The app marks which is which, so check those before quoting.

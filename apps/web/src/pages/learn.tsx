@@ -81,7 +81,7 @@ export function LessonPage() {
                 <footer className="mt-12 max-w-[42rem] border-t pt-5 text-sm">
                   <h2 className="font-semibold">Sources</h2>
                   <ol className="mt-2 list-decimal space-y-1.5 pl-5">
-                    {lesson.data.sources.map((source) => <li key={source.id} id={`source-${source.id}`} className="scroll-mt-24 target:bg-secondary"><a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{source.title}</a>, {source.publisher}</li>)}
+                    {lesson.data.sources.map((source) => <li key={source.id} id={`source-${source.id}`} className="scroll-mt-24 target:bg-secondary"><a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{source.title}</a>, {source.publisher}{source.basis === "summary" && <span className="text-muted-foreground"> (from a summary)</span>}</li>)}
                   </ol>
                 </footer>
               )}
